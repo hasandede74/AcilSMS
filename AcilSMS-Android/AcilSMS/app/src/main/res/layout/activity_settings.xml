@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp">
+
+        <!-- Başlık -->
+        <TextView
+            android:id="@+id/tvSettingsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AYARLAR"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_light"
+            android:letterSpacing="0.15"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Telefon Numaraları Başlığı -->
+        <TextView
+            android:id="@+id/tvPhonesLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Acil Numaralar (en fazla 3)"
+            android:textSize="14sp"
+            android:textColor="@color/text_muted"
+            app:layout_constraintTop_toBottomOf="@id/tvSettingsTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="32dp"/>
+
+        <!-- Telefon 1 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPhone1"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Numara 1 (zorunlu)"
+            app:boxStrokeColor="@color/emergency_red"
+            app:hintTextColor="@color/text_muted"
+            app:layout_constraintTop_toBottomOf="@id/tvPhonesLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPhone1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:textColor="@color/text_light"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Telefon 2 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPhone2"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Numara 2 (isteğe bağlı)"
+            app:boxStrokeColor="@color/emergency_red"
+            app:hintTextColor="@color/text_muted"
+            app:layout_constraintTop_toBottomOf="@id/tilPhone1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPhone2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:textColor="@color/text_light"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Telefon 3 -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPhone3"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Numara 3 (isteğe bağlı)"
+            app:boxStrokeColor="@color/emergency_red"
+            app:hintTextColor="@color/text_muted"
+            app:layout_constraintTop_toBottomOf="@id/tilPhone2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPhone3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:textColor="@color/text_light"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Mesaj Başlığı -->
+        <TextView
+            android:id="@+id/tvMessageLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Acil Mesaj Metni"
+            android:textSize="14sp"
+            android:textColor="@color/text_muted"
+            app:layout_constraintTop_toBottomOf="@id/tilPhone3"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="28dp"/>
+
+        <!-- Mesaj -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMessage"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Gönderilecek mesaj"
+            app:boxStrokeColor="@color/emergency_red"
+            app:hintTextColor="@color/text_muted"
+            app:layout_constraintTop_toBottomOf="@id/tvMessageLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:maxLines="6"
+                android:textColor="@color/text_light"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Kaydet Butonu -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="KAYDET"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:cornerRadius="12dp"
+            android:backgroundTint="@color/emergency_red"
+            app:layout_constraintTop_toBottomOf="@id/tilMessage"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="32dp"/>
+
+        <!-- Geri Butonu -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="← Geri Dön"
+            android:textSize="14sp"
+            android:textColor="@color/text_muted"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            app:layout_constraintTop_toBottomOf="@id/btnSave"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
